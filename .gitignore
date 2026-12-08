@@ -1,0 +1,117 @@
+# =============================================================================
+#  ARPG Demo · Unity 2022.3 项目 .gitignore
+#  放置位置：工程根目录（与 Assets/、ProjectSettings/ 同级）
+#
+#  重要原则：
+#   1) Library/ Temp/ obj/ Logs/ UserSettings/ .vs/ 永不提交（可完全重建）
+#   2) Assets 下的 *.meta 必须提交，否则 GUID 断裂、引用全丢
+#   3) ProjectSettings/ 与 Packages/manifest.json 必须提交
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# 一、Unity 自动生成目录（体积最大，绝对不要进仓库）
+# ---------------------------------------------------------------------------
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Aa]ssets/AssetStoreTools*
+
+# 崩溃/日志产物
+sysinfo.txt
+*.stackdump
+crashlytics-build.properties
+/[Ee]xported[Oo]bj/
+
+# ---------------------------------------------------------------------------
+# 二、IDE 与自动生成的工程文件（Unity 每次都会重新生成）
+# ---------------------------------------------------------------------------
+/.vs/
+/.idea/
+/.vscode/settings.json
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# 注意：.vsconfig 要保留（记录 VS 需要的组件），不要忽略
+
+# ---------------------------------------------------------------------------
+# 三、打包/导出产物
+# ---------------------------------------------------------------------------
+*.apk
+*.aab
+*.app
+*.ipa
+/[Bb]uild[Ll]ogs/
+/[Bb]uild[Pp]rofiles/
+
+# ---------------------------------------------------------------------------
+# 四、临时与备份文件
+# ---------------------------------------------------------------------------
+*.backup
+*_Backup/
+*_Bak/
+*.编码损坏备份
+~$*
+
+# ---------------------------------------------------------------------------
+# 五、操作系统垃圾文件
+# ---------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# 六、本工程特有的可选项（默认保留，按需忽略）
+# ---------------------------------------------------------------------------
+# 三个 .unitypackage 是商店提供的转换/文档包（共 5.8 MB），如不需要可放开：
+# /Assets/CombatGirlsCharacterPack/*.unitypackage
+# /Assets/Raygeas/Suntail Village/URP Packages/*.unitypackage
+#
+# 说明文档压缩包（3.2 MB）：
+# /Assets/InsaneSystems/HealthbarsKit/*.zip
+
+
+# =============================================================================
+#  七、【可选】精简仓模式 —— 由 初始化仓库.ps1 -Mode Slim 自动解除以下注释
+#
+#  作用：跳过 9 个「可重新下载的第三方商店资产 + 未使用的图集切图」
+#  效果：仓库从 3784 MB / 18144 文件 → 约 258 MB / 3560 文件
+#  代价：clone 下来后缺少美术资源，主场景会有丢失引用，但代码可正常编译
+#        （脚本、场景接线、配置表都在，适合做代码版本管理与后续重构）
+#
+#  标记说明：#@CODE 开头的行在 Full 模式下是注释（无效），Slim 模式会被启用
+# =============================================================================
+/Assets/SwordAnimationPack/
+/Assets/Melee Weapons Pack 1/
+/Assets/Raygeas/
+/Assets/MagicaCloth2/
+/Assets/CombatGirlsCharacterPack/
+/Assets/DamageNumbersPro/
+/Assets/InsaneSystems/
+/Assets/X Bot/
+/Assets/Resources/原神：UI/

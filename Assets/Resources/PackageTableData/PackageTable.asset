@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272d8d1846d5cf34393ca21c172dadc0, type: 3}
+  m_Name: PackageTable
+  m_EditorClassIdentifier: 
+  DataList:
+  - id: 1
+    type: "\u6B66\u5668"
+    star: 5
+    name: "\u9ECE\u660E"
+    description: "\u9ECE\u660E"
+    skillDescription: "\u4F24\u5BB3\u52A0\u62101"
+    imagePath: Image/UI/Weapon/UI_EquipIcon_Sword_Dawn
+    num: 1
+    weaponModePath: "Prefabs/Panel/Weapons/\u9ECE\u660E"
+    damage: 1
+  - id: 2
+    type: "\u6B66\u5668"
+    star: 5
+    name: "\u796D\u793C\u5251"
+    description: "\u796D\u793C\u5251"
+    skillDescription: "\u4F24\u5BB3\u52A0\u62105"
+    imagePath: Image/UI/Weapon/UI_EquipIcon_Sword_Fossil
+    num: 1
+    weaponModePath: "Prefabs/Panel/Weapons/\u796D\u793C\u5251"
+    damage: 5
+  - id: 3
+    type: "\u6B66\u5668"
+    star: 5
+    name: "\u7EFF\u5251"
+    description: "\u7EFF\u5251"
+    skillDescription: "\u4F24\u5BB3\u52A0\u621010"
+    imagePath: Image/UI/Weapon/UI_EquipIcon_Sword_Morax
+    num: 1
+    weaponModePath: "Prefabs/Panel/Weapons/\u7EFF\u5251"
+    damage: 10
+  FoodDataList:
+  - id: 1
+    type: "\u98DF\u7269"
+    star: 5
+    name: "\u70E4\u4E32"
+    description: "\u7F8E\u5473\u7684\u70E4\u4E32"
+    detailDescription: "\u56DE\u590D10\u8840\u91CF"
+    imagePath: Image/UI/Food/UI_ItemIcon_108014
+    num: 1
+    healthRestore: 10
+  - id: 2
+    type: "\u98DF\u7269"
+    star: 5
+    name: "\u4E09\u5C42\u6C49\u5821\u8089"
+    description: "\u597D\u5403\u7684\u4E09\u5C42\u6C49\u5821\u8089"
+    detailDescription: "\u56DE\u590D20\u8840\u91CF"
+    imagePath: Image/UI/Food/UI_ItemIcon_108058
+    num: 1
+    healthRestore: 20
+  - id: 3
+    type: "\u98DF\u7269"
+    star: 5
+    name: "\u70E4\u9C7C"
+    description: "\u9999\u55B7\u55B7\u7684\u70E4\u9C7C"
+    detailDescription: "\u56DE\u590D30\u8840\u91CF"
+    imagePath: Image/UI/Food/UI_ItemIcon_108078
+    num: 1
+    healthRestore: 30

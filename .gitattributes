@@ -1,0 +1,120 @@
+# =============================================================================
+#  .gitattributes · ARPG Demo（Unity 2022.3）
+#  放置位置：工程根目录，与 .gitignore 同级
+#
+#  作用：
+#   1) 统一换行（仓库内 LF，避免 Windows/Mac 混用导致全文件 diff）
+#   2) 告诉 Git 哪些是二进制（否则可能被误当文本合并/损坏）
+#   3) 预留 UnityYAMLMerge 的合并驱动（多人在同一场景/预制体上改时有用）
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# 默认：自动识别文本，仓库内统一 LF
+# ---------------------------------------------------------------------------
+* text=auto eol=lf
+
+# ---------------------------------------------------------------------------
+# 文本类（明确标注 + 便于 diff）
+# ---------------------------------------------------------------------------
+*.cs            text diff=csharp
+*.shader        text
+*.hlsl          text
+*.cginc         text
+*.compute       text
+*.json          text
+*.xml           text
+*.md            text
+*.txt           text
+*.asmdef        text
+*.inputactions  text
+
+# Unity 的 YAML 资产（本质是文本，可以 diff / 可做三方合并）
+*.unity         text
+*.prefab        text
+*.asset         text
+*.mat           text
+*.anim          text
+*.controller    text
+*.overrideController text
+*.physicMaterial text
+*.mask          text
+*.meta          text
+*.preset        text
+*.spriteatlas   text
+*.spriteatlasv2 text
+
+# ---------------------------------------------------------------------------
+# 二进制类（禁止 Git 做文本处理/合并）
+# ---------------------------------------------------------------------------
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.tga       binary
+*.psd       binary
+*.tif       binary
+*.exr       binary
+*.hdr       binary
+*.dds       binary
+*.fbx       binary
+*.obj       binary
+*.blend     binary
+*.max       binary
+*.ma        binary
+*.mb        binary
+*.3ds       binary
+*.wav       binary
+*.mp3       binary
+*.ogg       binary
+*.aif       binary
+*.aiff      binary
+*.dll       binary
+*.so        binary
+*.dylib     binary
+*.a         binary
+*.lib       binary
+*.exe       binary
+*.ttf       binary
+*.otf       binary
+*.pdf       binary
+*.zip       binary
+*.7z        binary
+*.rar       binary
+*.unitypackage binary
+
+# ---------------------------------------------------------------------------
+# UnityYAMLMerge（可选，团队协作改场景时能自动三方合并）
+#
+# 启用步骤：
+#   1) 取消下面 5 行的注释
+#   2) 配置驱动（二选一）：
+#      git config merge.unityyamlmerge.name "Unity SmartMerge"
+#      git config merge.unityyamlmerge.driver "\"C:/Program Files/Unity/Hub/Editor/2022.3.62f3c1/Editor/Data/Tools/UnityYAMLMerge.exe\" merge -p %O %B %A %A"
+#   3) 重启 Unity 前先备份场景
+# ---------------------------------------------------------------------------
+# *.unity        merge=unityyamlmerge eol=lf
+# *.prefab       merge=unityyamlmerge eol=lf
+# *.asset        merge=unityyamlmerge eol=lf
+# *.mat          merge=unityyamlmerge eol=lf
+# *.anim         merge=unityyamlmerge eol=lf
+
+
+# =============================================================================
+#  可选：改用 Git LFS（完整仓模式才需要）
+#
+#  注意：LFS 必须在「第一次 git add」之前配置，否则历史里已经是普通大对象，
+#        事后再开 LFS 需要重写历史（git lfs migrate）。
+#
+#  用法：
+#    git lfs install
+#    # 取消下面注释后：git add .gitattributes && git commit
+# =============================================================================
+# *.wav   filter=lfs diff=lfs merge=lfs -text
+# *.mp3   filter=lfs diff=lfs merge=lfs -text
+# *.ogg   filter=lfs diff=lfs merge=lfs -text
+# *.png   filter=lfs diff=lfs merge=lfs -text
+# *.psd   filter=lfs diff=lfs merge=lfs -text
+# *.tga   filter=lfs diff=lfs merge=lfs -text
+# *.fbx   filter=lfs diff=lfs merge=lfs -text
+# *.anim  filter=lfs diff=lfs merge=lfs -text
+# *.unity filter=lfs diff=lfs merge=lfs -text
+# *.dll   filter=lfs diff=lfs merge=lfs -text
